@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#03140b">
+  <title>FUTURE | Bhabishya Regmi – Cybersecurity Portfolio</title>
+  <meta name="description" content="Bhabishya Regmi is a cybersecurity student in Kathmandu focused on security operations and assurance. Explore NodeEye, his Rust endpoint monitoring project.">
+  <meta name="author" content="Bhabishya Regmi">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="FUTURE’s Archive">
+  <meta property="og:title" content="FUTURE | Bhabishya Regmi – Cybersecurity Portfolio">
+  <meta property="og:description" content="Cybersecurity student in Kathmandu exploring security operations and assurance. Explore NodeEye, a Rust endpoint monitoring project.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bhabishya Regmi’s cybersecurity portfolio with a green-lit hooded avatar">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- URL_META -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"ProfilePage",
+    "name":"FUTURE’s Archive",
+    "mainEntity":{
+      "@type":"Person",
+      "name":"Bhabishya Regmi",
+      "alternateName":"FUTURE",
+      "sameAs":["https://github.com/future-14","https://www.linkedin.com/in/bhabishya-regmi-bb6178229/"],
+      "description":"Final-year BSc (Hons) Cybersecurity student at Herald College Kathmandu.",
+      "homeLocation":{"@type":"Place","name":"Kathmandu, Nepal"},
+      "affiliation":{"@type":"CollegeOrUniversity","name":"Herald College Kathmandu"},
+      "knowsAbout":["Security operations","Cybersecurity assurance","Network security","Threat modelling","Rust","Endpoint monitoring"]
+    }
+  }
+  </script>
+  <link rel="icon" href="/images/mark.svg">
+  <link rel="preload" href="/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/orbitron-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/projects.css">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="neon" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#00ff59"/><stop offset=".28" stop-color="#20ff8c"/>
+      <stop offset=".55" stop-color="#96fff2"/><stop offset=".68" stop-color="#c5e7ff"/>
+      <stop offset="1" stop-color="#b88afa"/>
+    </linearGradient>
+    <symbol id="scan" viewBox="0 0 24 24"><path d="M8 3H4Q3 3 3 4V8M16 3H20Q21 3 21 4V8M3 16V20Q3 21 4 21H8M16 21H20Q21 21 21 20V16M9 10a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M7 17Q12 12 17 17"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M3 18V6q0-1 1-1h6l2 3h8q1 0 1 1v2M3 19l2-8h17l-2 8H3Z"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><path d="M2 5h20v14H2ZM2 6l10 7L22 6"/></symbol>
+  </defs>
+</svg>
+<a class="skip" href="#about">Skip to profile</a>
+<header class="hero" id="home">
+  <canvas id="matrix" aria-hidden="true"></canvas>
+  <div class="topbar">
+    <a class="logo" href="#home" aria-label="FUTURE, home"><img src="/images/mark.svg" width="42" height="42" alt=""><span>FU<span>T</span>URE</span></a>
+    <nav id="navigation" aria-label="Main"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Project</a><a href="#contact">Contact</a></nav>
+    <a class="action hire" href="#contact"><span>Hire me</span></a>
+    <button type="button" class="menu" aria-label="Toggle navigation" aria-controls="navigation" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#menu"/></svg></button>
+  </div>
+  <div class="intro">
+    <h1 aria-label="Welcome to FUTURE’s Archive"><span class="sr-only">Welcome to FUTURE’s Archive — Bhabishya Regmi’s cybersecurity portfolio</span>
+      <svg class="title-art wide-title" viewBox="-14 0 1328 116" aria-hidden="true">
+  <defs>
+    <text id="wide-title-text" x="0" y="99" textLength="1300" lengthAdjust="spacingAndGlyphs">WELCOME TO FUTURE'S ARCHIVE</text>
+    <clipPath id="wide-title-cuts"><path d="M-15 0h1330v45H-15z M-15 49h1330v21H-15z M-15 75h1330v15H-15z M-15 92h1330v24H-15z"/></clipPath>
+    <clipPath id="wide-title-shards"><path d="M-15 45h1330v4H-15z M-15 90h1330v2H-15z"/></clipPath>
+    <clipPath id="wide-title-shift"><path d="M-15 71h1330v4H-15z"/></clipPath>
+  </defs>
+  <use href="#wide-title-text" class="echo" transform="translate(-2 1)"/>
+  <use href="#wide-title-text" fill="url(#neon)" clip-path="url(#wide-title-cuts)"/>
+  <g clip-path="url(#wide-title-shards)"><use class="shards" href="#wide-title-text" x="-4" fill="url(#neon)"/></g>
+  <g clip-path="url(#wide-title-shift)"><use class="shift" href="#wide-title-text" x="6" fill="#bdedff"/></g>
+  <g transform="scale(1 1)" class="interference">
+    <path stroke="#091816" stroke-width="2" d="M3 50h52m39 35h43m72-41h68m78 27h49m42 17h34m115-39h33m55 4h81m109 27h43m55-33h49m42 27h34m40-23h56m19 33h63"/>
+    <path stroke="#83ffdf" stroke-width="2.5" d="M-4 46h43m59 27h46m43-27h57m82 25h36m69 0h24m137-24h67m90 27h77m89-28h51m64 26h66m72-27h65m21 27h23"/>
+    <path stroke="#b597ff" stroke-width="3" d="M52 90h30m68 2h46m102-4h57m148 3h28m95 1h19m68-2h53m48 0h14m79-1h45m49 2h38m42 1h77m63-1h23m47-2h14"/>
+  </g>
+</svg>
+      <span class="mobile-title">
+        <svg class="title-art welcome" viewBox="-14 0 565 116" aria-hidden="true">
+  <defs>
+    <text id="welcome-text" x="0" y="99" textLength="537" lengthAdjust="spacingAndGlyphs">WELCOME TO</text>
+    <clipPath id="welcome-cuts"><path d="M-15 0h567v45H-15z M-15 49h567v21H-15z M-15 75h567v15H-15z M-15 92h567v24H-15z"/></clipPath>
+    <clipPath id="welcome-shards"><path d="M-15 45h567v4H-15z M-15 90h567v2H-15z"/></clipPath>
+    <clipPath id="welcome-shift"><path d="M-15 71h567v4H-15z"/></clipPath>
+  </defs>
+  <use href="#welcome-text" class="echo" transform="translate(-2 1)"/>
+  <use href="#welcome-text" fill="url(#neon)" clip-path="url(#welcome-cuts)"/>
+  <g clip-path="url(#welcome-shards)"><use class="shards" href="#welcome-text" x="-4" fill="url(#neon)"/></g>
+  <g clip-path="url(#welcome-shift)"><use class="shift" href="#welcome-text" x="6" fill="#bdedff"/></g>
+  <g transform="scale(0.41307692307692306 1)" class="interference">
+    <path stroke="#091816" stroke-width="2" d="M3 50h52m39 35h43m72-41h68m78 27h49m42 17h34m115-39h33m55 4h81m109 27h43m55-33h49m42 27h34m40-23h56m19 33h63"/>
+    <path stroke="#83ffdf" stroke-width="2.5" d="M-4 46h43m59 27h46m43-27h57m82 25h36m69 0h24m137-24h67m90 27h77m89-28h51m64 26h66m72-27h65m21 27h23"/>
+    <path stroke="#b597ff" stroke-width="3" d="M52 90h30m68 2h46m102-4h57m148 3h28m95 1h19m68-2h53m48 0h14m79-1h45m49 2h38m42 1h77m63-1h23m47-2h14"/>
+  </g>
+</svg>
+        <svg class="title-art name" viewBox="-14 0 408 116" aria-hidden="true">
+  <defs>
+    <text id="name-text" x="0" y="99" textLength="380" lengthAdjust="spacingAndGlyphs">FUTURE'S</text>
+    <clipPath id="name-cuts"><path d="M-15 0h550v45H-15z M-15 49h550v21H-15z M-15 75h550v15H-15z M-15 92h550v24H-15z"/></clipPath>
+    <clipPath id="name-shards"><path d="M-15 45h550v4H-15z M-15 90h550v2H-15z"/></clipPath>
+    <clipPath id="name-shift"><path d="M-15 71h550v4H-15z"/></clipPath>
+  </defs>
+  <use href="#name-text" class="echo" transform="translate(-2 1)"/>
+  <use href="#name-text" fill="url(#neon)" clip-path="url(#name-cuts)"/>
+  <g clip-path="url(#name-shards)"><use class="shards" href="#name-text" x="-4" fill="url(#neon)"/></g>
+  <g clip-path="url(#name-shift)"><use class="shift" href="#name-text" x="6" fill="#bdedff"/></g>
+  <g transform="scale(0.2923 1)" class="interference">
+    <path stroke="#091816" stroke-width="2" d="M3 50h52m39 35h43m72-41h68m78 27h49m42 17h34m115-39h33m55 4h81m109 27h43m55-33h49m42 27h34m40-23h56m19 33h63"/>
+    <path stroke="#83ffdf" stroke-width="2.5" d="M-4 46h43m59 27h46m43-27h57m82 25h36m69 0h24m137-24h67m90 27h77m89-28h51m64 26h66m72-27h65m21 27h23"/>
+    <path stroke="#b597ff" stroke-width="3" d="M52 90h30m68 2h46m102-4h57m148 3h28m95 1h19m68-2h53m48 0h14m79-1h45m49 2h38m42 1h77m63-1h23m47-2h14"/>
+  </g>
+</svg>
+        <svg class="title-art archive" viewBox="-14 0 405 116" aria-hidden="true">
+  <defs>
+    <text id="archive-text" x="0" y="99" textLength="377" lengthAdjust="spacingAndGlyphs">ARCHIVE</text>
+    <clipPath id="archive-cuts"><path d="M-15 0h407v45H-15z M-15 49h407v21H-15z M-15 75h407v15H-15z M-15 92h407v24H-15z"/></clipPath>
+    <clipPath id="archive-shards"><path d="M-15 45h407v4H-15z M-15 90h407v2H-15z"/></clipPath>
+    <clipPath id="archive-shift"><path d="M-15 71h407v4H-15z"/></clipPath>
+  </defs>
+  <use href="#archive-text" class="echo" transform="translate(-2 1)"/>
+  <use href="#archive-text" fill="url(#neon)" clip-path="url(#archive-cuts)"/>
+  <g clip-path="url(#archive-shards)"><use class="shards" href="#archive-text" x="-4" fill="url(#neon)"/></g>
+  <g clip-path="url(#archive-shift)"><use class="shift" href="#archive-text" x="6" fill="#bdedff"/></g>
+  <g transform="scale(0.29 1)" class="interference">
+    <path stroke="#091816" stroke-width="2" d="M3 50h52m39 35h43m72-41h68m78 27h49m42 17h34m115-39h33m55 4h81m109 27h43m55-33h49m42 27h34m40-23h56m19 33h63"/>
+    <path stroke="#83ffdf" stroke-width="2.5" d="M-4 46h43m59 27h46m43-27h57m82 25h36m69 0h24m137-24h67m90 27h77m89-28h51m64 26h66m72-27h65m21 27h23"/>
+    <path stroke="#b597ff" stroke-width="3" d="M52 90h30m68 2h46m102-4h57m148 3h28m95 1h19m68-2h53m48 0h14m79-1h45m49 2h38m42 1h77m63-1h23m47-2h14"/>
+  </g>
+</svg>
+      </span>
+    </h1>
+    <p class="roles"><span>Cybersecurity</span> <b>|</b> <span>Security Operations</span> <b>|</b> <span>Security Assurance</span></p>
+    <div class="actions">
+      <a class="action scan-btn" href="#about"><span><svg class="icon" aria-hidden="true"><use href="#scan"/></svg>Scan Profile</span></a>
+      <a class="action reverse" href="#projects"><span><svg class="icon" aria-hidden="true"><use href="#folder"/></svg>Access Archive</span></a>
+    </div>
+  </div>
+  <button class="motion" type="button" aria-label="Pause animations" title="Pause animations"><svg class="icon" aria-hidden="true"><use href="#pause"/></svg></button>
+</header>
+<main>
+  <section class="about wrap" id="about" aria-labelledby="profile-heading">
+    <h2 id="profile-heading">FUTURE</h2>
+    <p class="profession"><span><em>Cybersecurity</em> Student</span> <b>|</b> <span>Security <em>Operations</em></span></p>
+    <p class="lead">Final-year BSc (Hons) Cybersecurity student · Kathmandu, Nepal</p>
+    <div class="dashboard panel">
+      <div class="panel-inner">
+        <div class="rails" aria-hidden="true"><span id="scanner">Initiating user_</span><span>Who am I ?</span></div>
+        <div class="identity">
+          <div class="bio block">
+            <div class="portrait"><img src="/images/operator.webp" alt="Anonymous hooded figure lit by green binary code" width="640" height="960"></div>
+            <div class="details">
+              <h3>Who am I?</h3>
+              <dl>
+                <dt>Alias</dt><dd>FUTURE</dd>
+                <dt>Name</dt><dd>Bhabishya Regmi</dd>
+                <dt>Based in</dt><dd>Kathmandu, Nepal</dd>
+              </dl>
+              <h3>Education</h3>
+              <dl>
+                <dt>Degree</dt><dd>BSc (Hons) Cybersecurity</dd>
+                <dt>College</dt><dd>Herald College Kathmandu</dd>
+                <dt>Year</dt><dd>Final year</dd>
+              </dl>
+            </div>
+          </div>
+          <div class="block hello">
+            <h3>Hello, I’m Bhabishya Regmi</h3>
+            <p>I study cybersecurity at Herald College Kathmandu. Through labs, academic projects and independent study, I explore how systems, networks and applications work and how to protect them.</p>
+            <div class="profile-links">
+              <a class="social icon-only" aria-label="GitHub" href="https://github.com/future-14" target="_blank" rel="noopener noreferrer"><img src="/images/github.svg" width="26" height="26" alt=""></a>
+              <a class="social icon-only" aria-label="LinkedIn" href="https://www.linkedin.com/in/bhabishya-regmi-bb6178229/" target="_blank" rel="noopener noreferrer"><img src="/images/linkedin.svg" width="24" height="24" alt=""></a>
+              <a class="action small" href="#contact"><span><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>Get in touch</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="credentials">
+          <div class="services" aria-label="Expertise">
+            <button type="button" aria-pressed="true" data-area="profile">Overview</button>
+            <button type="button" aria-pressed="false" data-area="audit">Career Interests</button>
+            <button type="button" aria-pressed="false" data-area="defense">My Focus</button>
+          </div>
+          <div class="blocks" id="profile">
+            <div class="block certs">
+              <h3>Certifications</h3>
+              <ul>
+                <li>Certified LLM Security Expert (CLLMSE)</li>
+                <li>Certified Cybersecurity Educator Professional (CCEP)</li>
+                <li>Certified LLM Security Professional (CLLMSP)</li>
+                <li>Introduction to Network Analysis</li>
+                <li>ISO/IEC 27001</li>
+                <li>AI Governance</li>
+              </ul>
+            </div>
+            <div class="block"><h3>Programming Languages</h3><ul><li>Rust</li><li>Python</li><li>PHP</li><li>JavaScript</li></ul></div>
+            <div class="block"><h3>Security Tools</h3><ul><li>Wazuh</li><li>Wireshark</li><li>Nmap</li><li>Cisco Packet Tracer</li></ul></div>
+          </div>
+          <div class="blocks" id="audit" hidden>
+            <div class="block certs">
+              <h3>Career Interests</h3>
+              <p>I’m looking for opportunities to apply what I’ve learned in labs and projects, work alongside experienced teams and keep building practical skills.</p>
+              <ul>
+                <li>Security Operations Analyst</li>
+                <li>Cybersecurity Assurance Analyst</li>
+                <li>Junior Cybersecurity Analyst</li>
+                <li>GRC Analyst</li>
+                <li>Junior Cloud Security Engineer</li>
+              </ul>
+              <a href="#contact" class="text-link">Discuss an opportunity</a>
+            </div>
+          </div>
+          <div class="blocks" id="defense" hidden>
+            <div class="block"><h3>Security Operations</h3><p>I’m interested in how teams use endpoint telemetry and logs to spot unusual activity. That interest led to my final-year project, NodeEye.</p></div>
+            <div class="block"><h3>Network Security</h3><p>I use practical labs to study how devices communicate and how network traffic can reveal security issues.</p></div>
+            <div class="block"><h3>Security Assurance</h3><p>I’m learning how organizations manage risk, check security controls and build security into their daily work.</p></div>
+          </div>
+        </div>
+        <span class="serial" aria-hidden="true">future@archive:~$</span>
+      </div>
+    </div>
+  </section>
+  <section class="skills wrap" id="skills" aria-labelledby="skills-heading">
+    <div class="skills-intro">
+      <h2 id="skills-heading">My Core Skills</h2>
+      <p>My security work covers network security, vulnerability assessment and threat modelling. I use Wazuh for monitoring and log analysis, Wireshark for packet analysis and Cisco Packet Tracer for network labs.</p>
+      <a class="action small" href="#projects"><span><svg class="icon" aria-hidden="true"><use href="#folder"/></svg>View Project</span></a>
+    </div>
+    <div class="skill-groups">
+    <div class="panel group"><div class="panel-inner">
+      <h3>Monitoring & Networking</h3>
+      <ul><li><div class="tool"><img src="/images/wazuh.svg" alt="" width="52" height="52" loading="lazy">Wazuh</div></li><li><div class="tool"><img src="/images/wireshark.svg" alt="" width="52" height="52" loading="lazy">Wireshark</div></li><li><div class="tool"><img src="/images/nmap.svg" alt="" width="52" height="52" loading="lazy">Nmap</div></li><li><div class="tool"><img src="/images/cisco.svg" alt="" width="52" height="52" loading="lazy">Packet Tracer</div></li></ul>
+    </div></div>
+<div class="panel group"><div class="panel-inner">
+      <h3>Programming Languages</h3>
+      <ul><li><div class="tool"><img src="/images/rust.svg" alt="" width="52" height="52" loading="lazy">Rust</div></li><li><div class="tool"><img src="/images/python.svg" alt="" width="52" height="52" loading="lazy">Python</div></li><li><div class="tool"><img src="/images/php.svg" alt="" width="52" height="52" loading="lazy">PHP</div></li><li><div class="tool"><img src="/images/javascript.svg" alt="" width="52" height="52" loading="lazy">JavaScript</div></li></ul>
+    </div></div>
+<div class="panel group"><div class="panel-inner">
+      <h3>Infrastructure & Databases</h3>
+      <ul><li><div class="tool"><img src="/images/linux.svg" alt="" width="52" height="52" loading="lazy">Linux</div></li><li><div class="tool"><img src="/images/aws.svg" alt="" width="52" height="52" loading="lazy">AWS EC2</div></li><li><div class="tool"><img src="/images/mysql.svg" alt="" width="52" height="52" loading="lazy">MySQL</div></li><li><div class="tool"><img src="/images/postgresql.svg" alt="" width="52" height="52" loading="lazy">PostgreSQL</div></li></ul>
+    </div></div>
+    </div>
+  </section>
+  <section id="projects" class="wrap" aria-labelledby="projects-heading">
+    <h2 id="projects-heading">Featured Project</h2>
+    <div class="project-grid">
+      <!-- PROJECT_CARDS -->
+    </div>
+  </section>
+  <section id="contact" class="wrap" aria-labelledby="contact-heading">
+    <h2 id="contact-heading">Get in Touch</h2>
+    <p>Have a project in mind? Tell me what you’re building.</p>
+    <noscript><p>Please enable JavaScript to send a message and try the demo.</p></noscript>
+    <form id="inquiry" action="/api/contact" method="post">
+      <label for="visitor">Name <span>*</span></label>
+      <input id="visitor" name="name" autocomplete="name" required maxlength="80" placeholder="Your name">
+      <label for="email">Email address <span>*</span></label>
+      <input id="email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com">
+      <label for="message">Message <span>*</span></label>
+      <textarea id="message" name="message" required minlength="10" maxlength="3000" rows="5" placeholder="What can I help you with?"></textarea>
+      <label class="consent"><input type="checkbox" required name="consent">I agree to have my details stored so Bhabishya can respond to my inquiry.</label>
+      <button type="submit" class="action"><span><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>Send Message</span></button>
+      <p id="feedback" role="status"></p>
+    </form>
+  </section>
+</main>
+<footer>
+  <canvas id="equalizer" aria-hidden="true"></canvas>
+  <a class="logo" href="#home" aria-label="FUTURE, home"><img src="/images/mark.svg" width="42" height="42" alt=""><span>FU<span>T</span>URE</span></a>
+  <nav aria-label="Footer"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Project</a><a href="#contact">Contact</a></nav>
+  <a class="social icon-only" aria-label="GitHub" href="https://github.com/future-14" target="_blank" rel="noopener noreferrer"><img src="/images/github.svg" width="26" height="26" alt=""></a>
+  <a class="social icon-only" aria-label="LinkedIn" href="https://www.linkedin.com/in/bhabishya-regmi-bb6178229/" target="_blank" rel="noopener noreferrer"><img src="/images/linkedin.svg" width="24" height="24" alt=""></a>
+  <p>© 2026 Bhabishya Regmi. All rights reserved.</p>
+</footer>
+</body>
+</html>

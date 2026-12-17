@@ -1,0 +1,6 @@
+/target/
+/dist/
+.env*
+/projects/*
+!/projects/catalog.json
+!/projects/README.md

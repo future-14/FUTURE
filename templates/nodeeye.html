@@ -1,0 +1,19 @@
+<div class="preview nodeeye" aria-hidden="true"><div><b>NodeEye  /  Sample data</b><strong>Endpoint activity</strong><div class="stats"><span>3 endpoints</span><span>2 online</span><span>1 offline</span></div><svg viewBox="0 0 360 64"><path d="M0 38 18 27 26 37 37 24 48 30 68 17 88 27 99 24 104 8 112 30 122 26 151 42 176 18 184 28 214 21 223 14 228 31 249 24 259 35 273 18 286 22 293 18 302 32 312 10 326 19 338 15 350 20 360 10"/><path d="M0 50 18 45 31 54 52 45 65 50 88 36 112 48 124 40 158 56 172 44 194 49 220 38 246 47 266 36 280 51 299 33 317 40 345 29 360 37"/></svg></div></div>
+<dialog id="nodeeye-demo" aria-labelledby="demo-title">
+  <div class="dialog-head"><h2 id="demo-title">NodeEye</h2><button type="button" class="close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div>
+  <div id="demo">
+    <p>Choose an endpoint to inspect its most recent readings.</p>
+    <div class="sandbox">
+      <label for="device">Endpoint</label>
+      <select id="device">
+        <option>KTM-01</option><option>KTM-02</option><option>KTM-03</option>
+      </select>
+      <output for="device" id="reading"></output>
+      <div id="metrics">
+        <label for="cpu">CPU usage</label><meter id="cpu" min="0" max="100"></meter>
+        <label for="ram">Memory usage</label><meter id="ram" min="0" max="100"></meter>
+      </div>
+    </div>
+    <p class="note">This preview uses sample data. It doesn’t connect to your device.</p>
+  </div>
+</dialog>

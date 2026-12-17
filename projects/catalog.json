@@ -1,0 +1,8 @@
+[
+  {
+    "id": "nodeeye",
+    "name": "NodeEye",
+    "label": "Final-year project · Rust",
+    "description": "My endpoint monitoring system uses Rust agents to collect system telemetry. Each agent sends data over a secure connection to one central monitoring server."
+  }
+]

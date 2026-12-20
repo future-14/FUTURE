@@ -4,3 +4,9 @@
 /projects/*
 !/projects/catalog.json
 !/projects/README.md
+
+/.vercel/
+/vercel-site/
+/node_modules/
+/test-results/
+/playwright-report/

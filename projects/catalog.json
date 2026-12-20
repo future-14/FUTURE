@@ -3,6 +3,6 @@
     "id": "nodeeye",
     "name": "NodeEye",
     "label": "Final-year project · Rust",
-    "description": "My endpoint monitoring system uses Rust agents to collect system telemetry. Each agent sends data over a secure connection to one central monitoring server."
+    "description": "NodeEye shows which computers are online and how much CPU and memory they use. A Rust agent on each device sends readings securely to a central server."
   }
 ]

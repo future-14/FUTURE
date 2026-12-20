@@ -75,3 +75,11 @@ The second command includes the five live database checks. Run it only against a
 Local mode sends a noindex directive and disallows crawling. To publish in the future, use a host that can run the native Rust executable. Keep MySQL on the same protected host. The current SQLx configuration is for local connections without transport encryption. Do not expose phpMyAdmin, XAMPP or the MySQL port. Use an HTTPS reverse proxy with the original Host header, connection limits and request timeouts. Set `PUBLIC_ORIGIN` to the final HTTPS origin without a path, then restart the Rust service. Test with that host through the proxy. The local launcher is intended for local mode.
 
 The public configuration enables a canonical URL, search indexing, social preview URLs, a one-page sitemap and robots.txt. Verify the live URL and sitemap in Search Console after publishing. See Google’s [profile markup guide](https://developers.google.com/search/docs/appearance/structured-data/profile-page) and [sitemap guide](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap).
+
+## Deploy the static portfolio on Vercel
+
+Import `future-14/FUTURE` from the repository root after pushing the desired commit. Use the Other preset and keep the build and output settings from `vercel.json`. Enable Vercel system environment variables. Production uses `VERCEL_PROJECT_PRODUCTION_URL` by default. For a custom domain set `PUBLIC_ORIGIN` to its HTTPS origin without a trailing slash. Preview builds discourage indexing.
+
+Only `vercel-site/` is published. This build renders the project catalog and NodeEye demo, and directs inquiries to LinkedIn. The Rust contact endpoint and database stay local. Do not upload your .env, configure DATABASE_URL on Vercel or expose XAMPP.
+
+Run `npm ci` and `npm test` with Chrome installed for responsive, keyboard, demo and axe accessibility checks. For bundled Chromium run `npx playwright install chromium` and set BROWSER_CHANNEL to chromium. Run `npm run build` to generate just the static files.

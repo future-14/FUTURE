@@ -1,0 +1,12 @@
+.env*
+target/
+dist/
+vercel-site/
+database/
+.openai/
+scripts/*.ps1
+projects/*
+!projects/catalog.json
+node_modules/
+test-results/
+playwright-report/

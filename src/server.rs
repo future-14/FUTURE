@@ -119,8 +119,18 @@ async fn headers(State(site): State<Site>, req: Request, next: Next) -> Response
         HeaderValue::from_static("same-origin"),
     );
     h.insert(
+        "cross-origin-embedder-policy",
+        HeaderValue::from_static("require-corp"),
+    );
+    h.insert("origin-agent-cluster", HeaderValue::from_static("?1"));
+    h.insert(
+        "x-permitted-cross-domain-policies",
+        HeaderValue::from_static("none"),
+    );
+    h.insert("x-dns-prefetch-control", HeaderValue::from_static("off"));
+    h.insert(
         "permissions-policy",
-        HeaderValue::from_static("camera=(), microphone=(), geolocation=()"),
+        HeaderValue::from_static(include_str!("permissions-policy.txt").trim()),
     );
     res
 }

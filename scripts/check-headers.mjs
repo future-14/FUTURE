@@ -47,11 +47,20 @@ if (!url) {
   console.log(`vercel.json: ${Object.keys(required).length} required security headers OK`)
 } else {
   assert(url.startsWith('https://'), 'Pass an https:// URL')
-  let response
+  let response, lastError
   for (let attempt = 1; attempt <= 5; attempt++) {
-    response = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(15000) })
-    if (response.status === 200) break
-    await new Promise(r => setTimeout(r, 5000 * attempt))
+    try {
+      response = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(15000) })
+      if (response.status === 200) break
+    } catch (error) {
+      response = undefined
+      lastError = error
+    }
+    if (attempt < 5) await new Promise(r => setTimeout(r, 5000 * attempt))
+  }
+  if (!response) {
+    console.error(`${url} could not be reached after 5 tries: ${lastError?.message}`)
+    process.exit(1)
   }
   if (response.status !== 200) {
     console.error(`${url} answered ${response.status}, expected 200` +

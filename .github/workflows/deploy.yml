@@ -1,13 +1,14 @@
 # Test -> deploy pipeline for the portfolio.
-#   Pull request into main : tests + private preview deploy
+#   Pull request into main : tests + private preview deploy (not for Dependabot or forks)
 #   Push / merge to main   : tests + production deploy + live security-header check
+#   Manual run             : production only from main; any other branch gets a preview
 # Nothing is deployed unless every test passes.
 #
 # One-time setup in GitHub -> Settings -> Secrets and variables -> Actions:
 #   Secret   VERCEL_TOKEN       token from https://vercel.com/account/tokens (scope: FUTURE team)
 #   Variable VERCEL_ORG_ID      team_xae80Zva3dqvuIhLC1t4Z44w
 #   Variable VERCEL_PROJECT_ID  prj_Kt3oEAEIvtuCL2C9jQzLtJxHjJ3M
-#   Variable PUBLIC_ORIGIN      production URL, e.g. https://future-xxxx.vercel.app (no trailing slash)
+#   Variable PUBLIC_ORIGIN      https://future-teal-theta.vercel.app (no trailing slash)
 name: Test and deploy
 
 on:
@@ -33,10 +34,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm
@@ -49,7 +50,7 @@ jobs:
         run: npm test
         env:
           BROWSER_CHANNEL: chromium
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
           name: test-results
@@ -61,10 +62,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/cache@v6
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             ~/.cargo/registry
@@ -76,18 +77,24 @@ jobs:
   deploy:
     name: Deploy to Vercel
     needs: [test, rust]
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    # Dependabot and fork PRs get no secrets, so they are tested but not deployed.
+    if: >-
+      github.actor != 'dependabot[bot]' &&
+      (github.event_name != 'pull_request' ||
+       github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment:
-      name: ${{ github.event_name == 'pull_request' && 'Preview' || 'Production' }}
+      name: ${{ (github.event_name != 'pull_request' && github.ref == 'refs/heads/main') && 'Production' || 'Preview' }}
       url: ${{ steps.deploy.outputs.url }}
     env:
+      # The Vercel CLI reads VERCEL_TOKEN from the environment; never pass it as --token.
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
       VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
       VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
       PUBLIC_ORIGIN: ${{ vars.PUBLIC_ORIGIN }}
-      TARGET: ${{ github.event_name == 'pull_request' && 'preview' || 'production' }}
+      # Production only from main; manual runs on other branches become previews.
+      TARGET: ${{ (github.event_name != 'pull_request' && github.ref == 'refs/heads/main') && 'production' || 'preview' }}
     steps:
       - name: Check setup
         run: |
@@ -100,29 +107,29 @@ jobs:
             echo "::error::Add these in GitHub -> Settings -> Secrets and variables -> Actions:$missing"
             exit 1
           fi
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
       - name: Pull Vercel settings
-        run: npx --yes "$VERCEL_CLI" pull --yes --environment="$TARGET" --token="$VERCEL_TOKEN"
+        run: npx --yes "$VERCEL_CLI" pull --yes --environment="$TARGET"
       - name: Build
         run: |
           if [ "$TARGET" = production ]; then
-            VERCEL_ENV=production npx --yes "$VERCEL_CLI" build --prod --token="$VERCEL_TOKEN"
+            VERCEL_ENV=production npx --yes "$VERCEL_CLI" build --prod
           else
-            npx --yes "$VERCEL_CLI" build --token="$VERCEL_TOKEN"
+            npx --yes "$VERCEL_CLI" build
           fi
       - name: Deploy
         id: deploy
         run: |
           if [ "$TARGET" = production ]; then
-            deployment=$(npx --yes "$VERCEL_CLI" deploy --prebuilt --prod --token="$VERCEL_TOKEN")
+            deployment=$(npx --yes "$VERCEL_CLI" deploy --prebuilt --prod)
             url="$PUBLIC_ORIGIN"
           else
-            deployment=$(npx --yes "$VERCEL_CLI" deploy --prebuilt --token="$VERCEL_TOKEN")
+            deployment=$(npx --yes "$VERCEL_CLI" deploy --prebuilt)
             url="$deployment"
           fi
           echo "url=$url" >> "$GITHUB_OUTPUT"

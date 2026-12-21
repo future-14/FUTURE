@@ -1,5 +1,30 @@
 // A local illustration of the dashboard. No telemetry is collected.
 export function mountProjects() {
+  setupDemo()
+  const grid = document.querySelector('.project-grid')
+  if (!grid.hasAttribute("data-live")) return
+  let previous = grid.innerHTML.trim()
+  const request = new XMLHttpRequest()
+  request.addEventListener("load", () => {
+    const body = request.response?.body
+    if (request.status !== 200 || !body || grid.querySelector("dialog[open]")) return
+    const cards = body.innerHTML.trim()
+    if (!cards || cards === previous) return
+    grid.replaceChildren(...body.children)
+    previous = cards
+    setupDemo()
+  })
+  setInterval(() => {
+    if (document.hidden || document.querySelector("dialog[open]")) return
+    if (request.readyState !== 0 && request.readyState !== 4) return
+    request.open("GET", "/api/projects")
+    request.responseType = "document"
+    request.timeout = 5000
+    request.send()
+  }, 3000)
+}
+
+function setupDemo() {
   const dialog = document.getElementById('nodeeye-demo')
   if (!dialog) return
   const select = document.getElementById('device')

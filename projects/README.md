@@ -1,16 +1,7 @@
-# Project files
+# Adding a project
 
-Put the **NodeEye repository** directly inside `nodeeye/`. You can copy your existing folder contents or clone into this empty directory. Keep the project’s original layout.
+Copy one folder per project here, next to `nodeeye/`. For example, `projects/network-monitor/Cargo.toml` produces a **Network Monitor** card labeled **Rust**. The portfolio checks every three seconds while the page is visible and dialogs are closed. Renaming or removing a folder updates its card.
 
-The portfolio reads only [catalog.json](catalog.json) when the Rust server starts. It never scans project folders or runs their code. Git ignores everything here except this guide and the catalog. The **GitHub** icon links to your profile.
+**Folder names become public.** Keep drafts outside this directory or prefix them with `_`. Hidden folders, links, junctions and common build folders are skipped. Only top-level filenames are used for technology labels. Files inside each project stay private and Git ignores them.
 
-To feature another project, create a sibling folder and add a catalog entry with its `id`, `name`, `label` and `description`. Use a unique lowercase folder name with letters, digits and hyphens as its ID. The list order sets the display order. Only `nodeeye` has a custom demo.
-
-After changing the catalog, run these commands from the portfolio directory.
-
-```powershell
-.\scripts\stop-local.ps1
-.\scripts\start-local.ps1
-```
-
-Changes to the source inside `nodeeye/` need no portfolio restart. Keep credentials and private details out of the catalog.
+[The catalog](catalog.json) pins projects first and provides optional custom descriptions. Match the folder name with a unique lowercase ID using letters, digits and hyphens. Pinned cards remain visible without their folders. Only NodeEye has a demo. GitHub icons open your profile.

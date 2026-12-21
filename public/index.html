@@ -58,6 +58,27 @@
     <symbol id="mail" viewBox="0 0 24 24"><path d="M2 5h20v14H2ZM2 6l10 7L22 6"/></symbol>
   </defs>
 </svg>
+<dialog id="entry" aria-label="FUTURE cybersecurity portfolio">
+  <canvas id="rain" aria-hidden="true"></canvas>
+  <div class="reader" aria-hidden="true">
+    <img src="/images/operator.webp" alt="" width="640" height="960" fetchpriority="high">
+    <svg viewBox="0 0 360 360" fill="none" stroke="currentColor">
+      <circle cx="180" cy="180" r="148" stroke-width="2"/>
+      <circle cx="180" cy="180" r="157" stroke-width="7" stroke-dasharray="1 5.166"/>
+      <circle cx="180" cy="180" r="167" stroke-opacity=".4"/>
+      <circle class="dial" cx="180" cy="180" r="167" stroke-dasharray="75 12 10 165.32" stroke-width="4"/>
+      <circle class="scan-ring" cx="180" cy="180" r="167" pathLength="100" transform="rotate(-90 180 180)" stroke="#93ffea" stroke-width="5" stroke-dasharray="100" stroke-dashoffset="100"/>
+      <path stroke-width="3" d="M14 52V14H52 M308 14H346V52 M14 308V346H52 M308 346H346V308"/>
+      <path fill="currentColor" d="M0 175l10 5-10 5z M360 175l-10 5 10 5z"/>
+    </svg>
+  </div>
+  <strong>FUTURE</strong>
+  <p>CYBERSECURITY STUDENT</p>
+  <button class="action" type="button" autofocus><span><svg class="icon" aria-hidden="true"><use href="#scan"/></svg>Scan Profile</span></button>
+  <span class="sr-only" role="status"></span>
+  <button class="motion" type="button" aria-label="Pause animations"><svg class="icon" aria-hidden="true"><use href="#pause"/></svg></button>
+</dialog>
+<script src="/js/scan.js"></script>
 <a class="skip" href="#about">Skip to profile</a>
 <header class="hero" id="home">
   <canvas id="matrix" aria-hidden="true"></canvas>
@@ -143,7 +164,7 @@
     </h1>
     <p class="roles"><span>Cybersecurity</span> <b>|</b> <span>Security Operations</span> <b>|</b> <span>Security Assurance</span></p>
     <div class="actions">
-      <a class="action scan-btn" href="#about"><span><svg class="icon" aria-hidden="true"><use href="#scan"/></svg>Scan Profile</span></a>
+      <a class="action scan-btn" href="#about"><span><svg class="icon" aria-hidden="true"><use href="#scan"/></svg>View Profile</span></a>
       <a class="action reverse" href="#projects"><span><svg class="icon" aria-hidden="true"><use href="#folder"/></svg>See Project</span></a>
     </div>
   </div>
@@ -152,8 +173,7 @@
 <main>
   <section class="about wrap" id="about" aria-labelledby="profile-heading">
     <h2 id="profile-heading">FUTURE</h2>
-    <p class="profession"><span><em>Cybersecurity</em> Student</span> <b>|</b> <span>Security <em>Operations</em></span></p>
-    <p class="lead">Final-year BSc (Hons) Cybersecurity student · Kathmandu, Nepal</p>
+    <p class="profession">CYBERSECURITY STUDENT</p>
     <div class="dashboard panel">
       <div class="panel-inner">
         <div class="rails" aria-hidden="true"><span id="scanner">Profile loaded_</span><span>Profile</span></div>
@@ -177,7 +197,9 @@
           </div>
           <div class="block hello">
             <h3>Hello, I’m Bhabishya Regmi</h3>
-            <p>For my final-year project at Herald College Kathmandu, I built <a class="text-link" href="#projects">NodeEye</a> to bring readings from multiple computers into one dashboard.</p>
+            <p>I’m a final-year BSc (Hons) Cybersecurity student at Herald College Kathmandu, studying for a degree from the University of Wolverhampton. I have practical experience in network security, vulnerability management, SIEM monitoring, and security operations.</p>
+            <p>My projects include network security simulations and hands-on work with Wazuh, Snort, and VPNs. I’m interested in helping organizations identify risks, improve their security practices, and meet compliance requirements.</p>
+            <p>I’m studying ISO 27001, NIST CSF, SOC 2, and security automation to understand how teams use them in daily operations. I’m looking to join a cybersecurity team where I can contribute my monitoring skills and gain more experience in security, risk, and compliance.</p>
             <div class="profile-links">
               <a class="social icon-only" aria-label="GitHub" href="https://github.com/future-14" target="_blank" rel="noopener noreferrer"><img src="/images/github.svg" width="26" height="26" alt=""></a>
               <a class="social icon-only" aria-label="LinkedIn" href="https://www.linkedin.com/in/bhabishya-regmi-bb6178229/" target="_blank" rel="noopener noreferrer"><img src="/images/linkedin.svg" width="24" height="24" alt=""></a>
@@ -203,7 +225,7 @@
                 <li>AI Governance</li>
               </ul>
             </div>
-            <div class="block"><h3>Programming Languages</h3><ul><li>Rust</li><li>Python</li><li>PHP</li><li>JavaScript</li></ul></div>
+            <div class="block"><h3>Programming Languages</h3><ul class="languages"><li>Rust</li><li>Python</li><li>PHP</li><li>JavaScript</li><li>HTML</li><li>CSS</li></ul></div>
             <div class="block"><h3>Security Tools</h3><ul><li>Wazuh</li><li>Wireshark</li><li>Nmap</li><li>Cisco Packet Tracer</li></ul></div>
           </div>
           <div class="blocks" id="audit" hidden>
@@ -243,17 +265,17 @@
     </div></div>
 <div class="panel group"><div class="panel-inner">
       <h3>Programming Languages</h3>
-      <ul><li><div class="tool"><img src="/images/rust.svg" alt="" width="52" height="52" loading="lazy">Rust</div></li><li><div class="tool"><img src="/images/python.svg" alt="" width="52" height="52" loading="lazy">Python</div></li><li><div class="tool"><img src="/images/php.svg" alt="" width="52" height="52" loading="lazy">PHP</div></li><li><div class="tool"><img src="/images/javascript.svg" alt="" width="52" height="52" loading="lazy">JavaScript</div></li></ul>
+      <ul class="languages"><li><div class="tool"><img src="/images/rust.svg" alt="" width="52" height="52" loading="lazy">Rust</div></li><li><div class="tool"><img src="/images/python.svg" alt="" width="52" height="52" loading="lazy">Python</div></li><li><div class="tool"><img src="/images/php.svg" alt="" width="52" height="52" loading="lazy">PHP</div></li><li><div class="tool"><img src="/images/javascript.svg" alt="" width="52" height="52" loading="lazy">JavaScript</div></li><li><div class="tool"><img src="/images/html.svg" alt="" width="52" height="52" loading="lazy">HTML</div></li><li><div class="tool"><img src="/images/css.svg" alt="" width="52" height="52" loading="lazy">CSS</div></li></ul>
     </div></div>
 <div class="panel group"><div class="panel-inner">
       <h3>Infrastructure & Databases</h3>
-      <ul><li><div class="tool"><img src="/images/linux.svg" alt="" width="52" height="52" loading="lazy">Linux</div></li><li><div class="tool"><img src="/images/aws.svg" alt="" width="52" height="52" loading="lazy">AWS EC2</div></li><li><div class="tool"><img src="/images/mysql.svg" alt="" width="52" height="52" loading="lazy">MySQL</div></li><li><div class="tool"><img src="/images/postgresql.svg" alt="" width="52" height="52" loading="lazy">PostgreSQL</div></li></ul>
+      <ul><li><div class="tool"><img src="/images/linux.svg" alt="" width="52" height="52" loading="lazy">Linux</div></li><li><div class="tool"><img src="/images/aws.svg" alt="" width="52" height="52" loading="lazy">AWS</div></li><li><div class="tool"><img src="/images/mysql.svg" alt="" width="52" height="52" loading="lazy">MySQL</div></li><li><div class="tool"><img src="/images/postgresql.svg" alt="" width="52" height="52" loading="lazy">PostgreSQL</div></li></ul>
     </div></div>
     </div>
   </section>
   <section id="projects" class="wrap" aria-labelledby="projects-heading">
-    <h2 id="projects-heading">Featured Project</h2>
-    <div class="project-grid">
+    <h2 id="projects-heading">Projects</h2>
+    <div class="project-grid" data-live>
       <!-- PROJECT_CARDS -->
     </div>
   </section>

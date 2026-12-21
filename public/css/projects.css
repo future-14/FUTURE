@@ -4,6 +4,9 @@
 .project .panel-inner{display:grid;grid-template-columns:1fr 1.04fr;align-items:center;gap:34px;padding:46px 31px}
 .project+.project{margin-top:24px}
 .project.text-only .panel-inner{grid-template-columns:1fr}
+.text-only .project-copy{grid-template-columns:minmax(0,1fr) auto;gap:6px}
+.text-only .card-actions{grid-area:1/2/4/3}
+.project-copy>p:empty{display:none}
 .project-copy{display:grid;gap:16px}
 .project-copy h3{font-size:clamp(1.55rem,2.3vw,2rem)}
 .project p{line-height:1.5}

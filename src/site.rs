@@ -10,12 +10,12 @@ use std::sync::Arc;
 #[derive(Clone)]
 pub struct Site {
     origin: Option<String>,
-    cards: Arc<str>,
+    cards: Arc<crate::projects::Feed>,
 }
 
 impl Site {
     pub fn new(value: Option<&str>) -> Result<Self, Box<dyn std::error::Error>> {
-        let cards = crate::projects::load()?.into();
+        let cards = crate::projects::Feed::new()?.into();
         let Some(value) = value else {
             return Ok(Self {
                 origin: None,
@@ -98,9 +98,20 @@ impl Site {
         if self.origin.is_none() {
             html = html.replace("index,follow,max-image-preview:large", "noindex,nofollow");
         }
-        let html: Arc<str> = html.replace("<!-- PROJECT_CARDS -->", &self.cards).into();
+        let html: Arc<str> = html.into();
+        let home = self.cards.clone();
+        let feed = self.cards.clone();
         Router::new()
-            .route("/", get(move || async move { Html(html.to_string()) }))
+            .route(
+                "/",
+                get(move || async move {
+                    Html(html.replace("<!-- PROJECT_CARDS -->", &home.cards().await))
+                }),
+            )
+            .route(
+                "/api/projects",
+                get(move || async move { Html(feed.cards().await) }),
+            )
             .route("/index.html", get(|| async { Redirect::permanent("/") }))
             .route("/robots.txt", get(move || async move { robots }))
             .route(

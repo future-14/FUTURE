@@ -1,9 +1,10 @@
 // Draw once for reduced motion. Off-screen canvases don't animate.
 export function setupMotion() {
-  const button = document.querySelector('.motion')
+  const buttons = document.querySelectorAll('.motion')
+  const entry = document.getElementById('entry')
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   const fields = [...document.querySelectorAll('canvas')].map(canvas => ({
-    canvas, ctx: canvas.getContext('2d'), rain: canvas.id === 'matrix',
+    canvas, ctx: canvas.getContext('2d'), rain: canvas.id !== 'equalizer',
     columns: [], visible: false
   }))
   let paused = reduced.matches
@@ -61,16 +62,18 @@ export function setupMotion() {
     if (now - last >= 50) {
       time += Math.min(100, now - last) / 1000
       last = now
-      for (const field of fields) if (field.visible) draw(field)
+      for (const field of fields) if (field.visible && entry.open === (field.canvas.id === 'rain')) draw(field)
     }
     frame = requestAnimationFrame(tick)
   }
   function update() {
     cancelAnimationFrame(frame)
     document.documentElement.classList.toggle('paused', paused)
-    button.title = paused ? 'Play animations' : 'Pause animations'
-    button.setAttribute('aria-label', button.title)
-    button.querySelector('use').setAttribute('href', paused ? '#play' : '#pause')
+    for (const button of buttons) {
+      button.title = paused ? 'Play animations' : 'Pause animations'
+      button.setAttribute('aria-label', button.title)
+      button.querySelector('use').setAttribute('href', paused ? '#play' : '#pause')
+    }
     if (!paused && !document.hidden && fields.some(f => f.visible)) frame = requestAnimationFrame(tick)
   }
   const intersection = new IntersectionObserver(entries => {
@@ -82,7 +85,7 @@ export function setupMotion() {
     intersection.observe(f.canvas)
   }
   document.fonts.ready.then(() => fields.forEach(size))
-  button.addEventListener('click', () => { paused = !paused; update() })
+  for (const button of buttons) button.addEventListener('click', () => { paused = !paused; update() })
   reduced.addEventListener('change', () => { paused = reduced.matches; update() })
   document.addEventListener('visibilitychange', update)
   update()

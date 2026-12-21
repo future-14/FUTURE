@@ -6,14 +6,17 @@ Tested on 17 December 2026 with Windows, Rust 1.100.1 and the installed XAMPP Ma
 
 | Suite | Passed | Coverage |
 | --- | ---: | --- |
-| `src/projects.rs` | 2 | Catalog ordering, escaped descriptions, unique project IDs and NodeEye demo selection |
+| `src/projects.rs` | 3 | Folder creation, renaming, removal, private files, catalog ordering, escaped descriptions, unique project IDs and NodeEye demo selection |
 | `tests/validation.rs` | 9 | Unicode names, boundary lengths, malformed bodies, missing, duplicate and unknown fields, consent, control characters, email syntax |
-| `tests/http.rs` | 16 | Private paths, host and origin checks, methods, body size and type, response privacy, header policy, storage failures, assets, navigation, profile data, icon-only social links, conflicting headers, cache controls, throttling, public and local SEO settings |
+| `tests/http.rs` | 18 | Scan script order, profile content, welcome button, skills, project feed, private paths, host and origin checks, methods, body size and type, response privacy, header policy, storage failures, assets, navigation, profile data, icon-only social links, conflicting headers, cache controls, throttling, public and local SEO settings |
+| `tests/scan.test.mjs` | 4 | Click, progress, reveal, direct links, reduced motion and timeout fallback |
 | `tests/mysql.rs` | 5 | Restricted database access, duplicates, sender limits, concurrent writes and global submission limit |
 
 Rust tests use HTTP requests against the local router and transactional writes against XAMPP. Rolled-back tests may leave gaps in auto-increment IDs. Clippy ran with warnings treated as errors. Cargo Audit checked the locked dependency set against RustSec. The initial SQLite prototype was updated after an advisory and then replaced by the requested XAMPP MySQL backend. SQLite is absent from the final backend.
 
 ## Manual checks
+
+- On 18 December, verified the welcome screen, profile alignment and live project addition without a reload.
 
 - Compared the desktop and narrow layouts against the supplied design. Verified navigation, animation controls, profile sections, education and certifications.
 - Checked the document width at 320, 375, 390, 430, 700, 768, 1024 and 1440 pixels in the browser. Tested mobile navigation.

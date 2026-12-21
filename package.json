@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "build": "node scripts/build-vercel.mjs",
-    "test": "npm run build && playwright test tests/site.spec.js --workers=1"
+    "test": "node --test tests/scan.test.mjs && npm run build && playwright test tests/site.spec.js --workers=1"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

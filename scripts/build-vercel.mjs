@@ -27,7 +27,7 @@ const cards = JSON.parse(read('projects/catalog.json')).map(project => {
   return template.replace(/\{(\w+)\}/g, (_, key) => fields[key])
 }).join('') || '<p>No projects to show yet.</p>'
 
-let page = read('public/index.html')
+let page = read('public/index.html').replace('class="project-grid" data-live', 'class="project-grid"')
 const linkedin = page.match(/href="(https:\/\/www\.linkedin\.com\/in\/[\w-]+\/)"/)[1]
 page = page.replace(/<noscript>[^]*?<\/noscript>\s*<form id="inquiry"[^]*?<\/form>/,
   '<a class="action" href="' + linkedin + '"><span>Connect on LinkedIn ↗</span></a>')

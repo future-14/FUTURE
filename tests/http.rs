@@ -127,19 +127,70 @@ async fn structured_data_and_projects_are_in_html() {
             r#"href="https://github.com/future-14" target="_blank" rel="noopener noreferrer""#
         )
         .count(),
-        2 + catalog.len()
+        2 + page.matches("<article ").count()
     );
     assert_eq!(page.matches("<h1 ").count(), 1);
     assert!(page.contains("<h3>NodeEye</h3>"));
     assert_eq!(page.matches("href=\"#projects\">Project</a>").count(), 2);
     assert!(page.contains("View Project</span>"));
     assert!(!page.contains("<!-- PROJECT_CARDS -->"));
-    assert_eq!(page.matches("<article ").count(), catalog.len());
+    assert!(page.matches("<article ").count() >= catalog.len());
     assert_eq!(
         profile["mainEntity"]["sameAs"][1],
         "https://www.linkedin.com/in/bhabishya-regmi-bb6178229/"
     );
     assert_eq!(page.matches(r#"href="https://www.linkedin.com/in/bhabishya-regmi-bb6178229/" target="_blank" rel="noopener noreferrer""#).count(),2);
+}
+
+#[tokio::test]
+async fn welcome_skills_and_live_cards() {
+    let router = offline(None);
+    let page = text(get(router.clone(), "localhost", "/").await).await;
+    assert!(page.find("Scan Profile").unwrap() < page.find("<header").unwrap());
+    for skill in ["HTML", "CSS"] {
+        assert!(page.contains(&format!(">{skill}</li>")));
+        assert!(page.contains(&format!(">{skill}</div>")));
+    }
+    assert!(page.contains(">AWS</div>") && !page.contains("AWS EC2"));
+    let cards = text(get(router, "localhost", "/api/projects").await).await;
+    assert!(cards.contains("NodeEye") && page.contains(&cards));
+}
+
+#[tokio::test]
+async fn profile_and_scan_are_in_the_served_page() {
+    let router = offline(None);
+    let page = text(get(router.clone(), "localhost", "/").await).await;
+    let (intro, body) = page
+        .split_once(r#"<script src="/js/scan.js"></script>"#)
+        .unwrap();
+    assert!(intro.contains("<strong>FUTURE</strong>"));
+    assert!(intro.contains("<p>CYBERSECURITY STUDENT</p>"));
+    assert!(body.contains("<header"));
+    assert!(body.contains(r#"<h2 id="profile-heading">FUTURE</h2>"#));
+    assert!(body.contains(r#"<p class="profession">CYBERSECURITY STUDENT</p>"#));
+    let bio = body
+        .split_once("class=\"block hello\"")
+        .unwrap()
+        .1
+        .split_once("class=\"profile-links\"")
+        .unwrap()
+        .0;
+    for term in [
+        "Herald College Kathmandu",
+        "University of Wolverhampton",
+        "SIEM",
+        "Wazuh",
+        "Snort",
+        "VPNs",
+        "ISO 27001",
+        "NIST CSF",
+        "SOC 2",
+        "security automation",
+    ] {
+        assert!(bio.contains(term), "Missing {term}");
+    }
+    assert!(!bio.contains("Rust"));
+    assert_eq!(get(router, "localhost", "/js/scan.js").await.status(), 200);
 }
 
 #[tokio::test]

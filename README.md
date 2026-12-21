@@ -36,7 +36,7 @@ The setup script creates `future_portfolio`, grants the local `future_form` acco
 
 ## Project folder
 
-Copy the NodeEye repository into [projects/nodeeye/](projects/nodeeye/). Only the entries in [projects/catalog.json](projects/catalog.json) are shown on the website. Restart the server to refresh that catalog without recompiling. See [project instructions](projects/README.md).
+Drop one folder per project inside [projects/](projects/). New cards appear automatically. Folder titles are public. See [project instructions](projects/README.md) for drafts and optional descriptions.
 
 ## Source guide
 
@@ -65,6 +65,7 @@ Use the **Browse** tab of `future_portfolio.inquiries` to read messages. There i
 cargo test --locked
 cargo test --locked -- --include-ignored
 cargo clippy --locked --all-targets -- -D warnings
+node --test tests/scan.test.mjs
 cargo audit
 ```
 
@@ -75,6 +76,11 @@ The second command includes the five live database checks. Run it only against a
 Local mode sends a noindex directive and disallows crawling. To publish in the future, use a host that can run the native Rust executable. Keep MySQL on the same protected host. The current SQLx configuration is for local connections without transport encryption. Do not expose phpMyAdmin, XAMPP or the MySQL port. Use an HTTPS reverse proxy with the original Host header, connection limits and request timeouts. Set `PUBLIC_ORIGIN` to the final HTTPS origin without a path, then restart the Rust service. Test with that host through the proxy. The local launcher is intended for local mode.
 
 The public configuration enables a canonical URL, search indexing, social preview URLs, a one-page sitemap and robots.txt. Verify the live URL and sitemap in Search Console after publishing. See Google’s [profile markup guide](https://developers.google.com/search/docs/appearance/structured-data/profile-page) and [sitemap guide](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap).
+
+## Profile preview
+
+Open the homepage without a section link to try Scan Profile. The animation in `public/js/scan.js` is decorative. It uses the local portrait and collects no visitor data. Direct section links skip it. The scan tests run with Node.js 22 or newer and use only built-in modules.
+
 
 ## Deploy the static portfolio on Vercel
 
